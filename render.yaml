@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ruby-demo-site
+    env: ruby
+    plan: free
+    rootDir: .
+    autoDeploy: true
+
+    buildCommand: bundle config set --local without 'development' && bundle install
+    startCommand: bundle exec ruby app.rb -o 0.0.0.0 -p $PORT
+
+    envVars:
+      - key: RACK_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true

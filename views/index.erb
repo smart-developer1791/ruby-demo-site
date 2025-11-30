@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruby Demo Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-600 via-purple-500 to-pink-500 min-h-screen flex flex-col items-center justify-center text-white">
+
+  <!-- Main container with transparent background and rounded corners -->
+  <div class="bg-white/20 backdrop-blur-md rounded-xl shadow-lg p-8 max-w-xl w-full text-center animate-fadeIn">
+
+    <!-- Page title -->
+    <h1 class="text-5xl font-extrabold mb-4"><%= t(:hello) %></h1>
+
+    <!-- Server time display -->
+    <p class="mb-6 text-lg">
+      <%= t(:current_time) %> (server): 
+      <span class="font-mono"><%= @time %></span>
+    </p>
+
+    <!-- Message submission form -->
+    <form action="/message" method="post" class="flex flex-col gap-2 mb-4">
+      <input type="text" name="message" placeholder="<%= t(:message_placeholder) %>" required
+             class="p-2 rounded text-black font-mono">
+      <button type="submit" class="bg-white text-blue-700 font-bold py-2 px-4 rounded hover:bg-blue-100 transition">
+        <%= t(:send_message) %>
+      </button>
+    </form>
+
+    <!-- Display submitted message -->
+    <% if @message %>
+      <p class="text-xl mt-2"><%= t(:you_sent) %>: <strong><%= @message %></strong></p>
+    <% end %>
+
+    <!-- Navigation: users page and language switching -->
+    <div class="mt-6 flex justify-center gap-4">
+      <a href="/users" class="underline hover:text-yellow-300">Users Page</a>
+      <a href="/lang/en" class="underline hover:text-yellow-300">EN</a>
+      <a href="/lang/ru" class="underline hover:text-yellow-300">RU</a>
+    </div>
+
+  </div>
+</body>
+</html>

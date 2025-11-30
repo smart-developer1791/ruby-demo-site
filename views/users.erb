@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users - Ruby Demo Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-green-500 via-blue-500 to-purple-600 min-h-screen flex flex-col items-center justify-center text-white">
+
+  <!-- Main container with transparent background and rounded corners -->
+  <div class="bg-white/20 backdrop-blur-md rounded-xl shadow-lg p-8 max-w-xl w-full text-center">
+
+    <!-- Users list title -->
+    <h1 class="text-4xl font-extrabold mb-4"><%= t(:users_list) %></h1>
+
+    <!-- Users list -->
+    <ul class="list-disc list-inside text-lg text-white">
+      <% @users.each do |u| %>
+        <li class="mb-2">
+          <span class="font-bold"><%= u[:name] %></span> — <span class="italic"><%= u[:email] %></span>
+        </li>
+      <% end %>
+    </ul>
+
+    <!-- Link back to home -->
+    <a href="/" class="mt-4 inline-block underline hover:text-yellow-300">Home</a>
+
+  </div>
+</body>
+</html>

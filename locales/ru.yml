@@ -1,0 +1,7 @@
+ru:
+  hello: "Привет, мир!"
+  current_time: "Текущее время"
+  send_message: "Отправить сообщение"
+  message_placeholder: "Введите сообщение"
+  you_sent: "Вы отправили"
+  users_list: "Список пользователей"

@@ -1,0 +1,7 @@
+en:
+  hello: "Hello, world!"
+  current_time: "Current time"
+  send_message: "Send a message"
+  message_placeholder: "Type your message"
+  you_sent: "You sent"
+  users_list: "User List"
